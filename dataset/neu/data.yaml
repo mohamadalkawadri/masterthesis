@@ -1,0 +1,11 @@
+path: C:\Users\moham\Desktop\Coding\dataset\neu
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: crazing
+  1: inclusion
+  2: patches
+  3: pitted_surface
+  4: rolled_in_surface
+  5: scratches

@@ -24,14 +24,9 @@ htmlcov/
 !.env.example
 
 # Generated datasets, training output, and model weights
-/dataset/
-/runs/
 *.pt
 *.pth
 *.onnx
-
-# Downloaded NEU-DET source dataset
-/NEU-DET-Steel-Surface-Defect-Detection-master/
 
 # Local editor and operating system files
 .idea/
