@@ -1,0 +1,41 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Python build and tool caches
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Generated datasets, training output, and model weights
+/dataset/
+/runs/
+*.pt
+*.pth
+*.onnx
+
+# Downloaded NEU-DET source dataset
+/NEU-DET-Steel-Surface-Defect-Detection-master/
+
+# Local editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
