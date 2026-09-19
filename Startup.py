@@ -5,7 +5,7 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-NEU_CLASSES =("crazing", "inclusion", "patches", "pitted_surface", "rolled_in_surface", "scratches",)
+NEU_CLASSES =("crazing", "inclusion", "patches", "pitted_surface", "rolled-in_scale", "scratches",)
 
 def initialize_dataset(root: Path) -> None:
     for split in ("train", "val", "test"):
@@ -98,7 +98,7 @@ def prepare_neu_dataset(source: Path, output:Path, validation_fraction: float, s
     
 def train_model(data: Path, epochs: int, image_size: int) -> None:
     YOLO = load_yolo()
-    model = YOLO("yolo11n.pt")
+    model = YOLO("yolo26n.pt")
     model.train(data = str(data), epochs=epochs, imgsz= image_size, project="runs", name="scratch")
         
 def predict(model_path: Path, source: Path, confidence: float)-> None:
@@ -121,7 +121,7 @@ def load_yolo():
     return YOLO
         
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train YOLO to detect steel-surface scratches.")
+    parser = argparse.ArgumentParser(description="Train YOLO26 to detect steel-surface defects.")
     subparsers = parser.add_subparsers(dest="command", required=True)
         
     init_parser = subparsers.add_parser("init", help="Create a YOLO dataset layout.")
@@ -132,12 +132,12 @@ def main() -> None:
     neu_parser.add_argument("--output", type=Path, default=Path("dataset/neu"))
     neu_parser.add_argument("--val-fraction", type=float, default=0.15)
     neu_parser.add_argument("--seed", type=int, default=42)
-    train_parser = subparsers.add_parser("train", help="Train a scratch detector.")
-    train_parser.add_argument("--data", type=Path, default=Path("dataset/data.yaml"))
+    train_parser = subparsers.add_parser("train", help="Train a steel-surface defect detector.")
+    train_parser.add_argument("--data", type=Path, default=Path("dataset/neu/data.yaml"))
     train_parser.add_argument("--epochs", type=int, default=50)
     train_parser.add_argument("--imgsz", type=int, default=640)
         
-    predict_parser = subparsers.add_parser("predict", help="Predict scratches in an image or folder.")
+    predict_parser = subparsers.add_parser("predict", help="Predict defects in an image or folder.")
     predict_parser.add_argument("--model", type=Path, default=Path("runs/scratch/weights/best.pt"))
     predict_parser.add_argument("--source", type=Path, required=True)
     predict_parser.add_argument("--conf", type=float, default=0.25)
