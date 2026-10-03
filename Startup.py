@@ -98,7 +98,7 @@ def prepare_neu_dataset(source: Path, output:Path, validation_fraction: float, s
     
 def train_model(data: Path, epochs: int, image_size: int) -> None:
     YOLO = load_yolo()
-    model = YOLO("yolo26n.pt")
+    model = YOLO(str(Path(__file__).resolve().parent / "models" / "yolo26n.pt"))
     model.train(data = str(data), epochs=epochs, imgsz= image_size, project="runs", name="scratch")
         
 def predict(model_path: Path, source: Path, confidence: float)-> None:
