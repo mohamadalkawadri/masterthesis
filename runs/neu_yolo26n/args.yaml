@@ -1,7 +1,7 @@
 task: detect
 mode: train
 model: C:\Users\moham\Desktop\Coding\models\yolo26n.pt
-data: C:\Users\moham\Desktop\Coding\dataset\neu_seed42_u8mwcvk0\data.yaml
+data: C:\Users\moham\Desktop\Coding\dataset\neu_seed42_bz0r4bg6\data.yaml
 epochs: 50
 time: null
 patience: 15
@@ -13,7 +13,7 @@ cache: false
 device: '0'
 workers: 0
 project: C:\Users\moham\Desktop\Coding\runs
-name: neu_yolo26n-2
+name: neu_yolo26n
 exist_ok: false
 pretrained: true
 cls_remap: true
@@ -112,4 +112,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: C:\Users\moham\Desktop\Coding\runs\neu_yolo26n-2
+save_dir: C:\Users\moham\Desktop\Coding\runs\neu_yolo26n

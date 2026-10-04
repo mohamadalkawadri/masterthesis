@@ -1,0 +1,43 @@
+{
+  "group": "versions",
+  "name": "YOLO26n",
+  "weights": "yolo26n.pt",
+  "seed": 42,
+  "changed": {},
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 32,
+  "optimizer": "auto",
+  "patience": 15,
+  "run_dir": "C:\\Users\\moham\\Desktop\\Coding\\runs\\experiments\\versions\\YOLO26n",
+  "epochs_run": 50,
+  "ultralytics": "8.4.155",
+  "torch": "2.11.0+cu128",
+  "dataset": "C:\\Users\\moham\\Desktop\\Coding\\dataset\\neu_seed42_bz0r4bg6\\data.yaml",
+  "params_M": 2.50614,
+  "GFLOPs": 5.9029504,
+  "val_precision": 0.7528108937769998,
+  "val_recall": 0.7383943713515655,
+  "val_mAP50": 0.7852910133179316,
+  "val_mAP50-95": 0.47298551211153844,
+  "val_per_class": {
+    "crazing": 0.1547105745343448,
+    "inclusion": 0.545480478664352,
+    "patches": 0.6339741089075548,
+    "pitted_surface": 0.5355627355628687,
+    "rolled-in_scale": 0.3532985138431628,
+    "scratches": 0.6148866611569473
+  },
+  "test_precision": 0.7091055370976949,
+  "test_recall": 0.7861850075891833,
+  "test_mAP50": 0.8064386659363816,
+  "test_mAP50-95": 0.4785920138629331,
+  "test_per_class": {
+    "crazing": 0.1804047157992362,
+    "inclusion": 0.5354626184754288,
+    "patches": 0.5965841594113364,
+    "pitted_surface": 0.5674464645909519,
+    "rolled-in_scale": 0.3526469727781916,
+    "scratches": 0.6390071521224541
+  }
+}
