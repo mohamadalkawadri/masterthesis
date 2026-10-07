@@ -1,5 +1,5 @@
 ﻿# Environment setup
-
+<!-- TODO: write from where the dataset were downloaded -->
 With Python installed, open PowerShell in the project folder and run:
 
 ```powershell
