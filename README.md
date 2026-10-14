@@ -8,43 +8,46 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
+## Datasets
+
+Notebook 01 converts three Pascal VOC datasets to YOLO format. They are defined in `defect_detection/datasets.py`:
+
+| Key | Folder | Images | Classes |
+|---|---|---|---|
+| `neu` | `NEU-DET-Steel-Surface-Defect-Detection-master/` | 1,800 | 6 steel surface defects |
+| `pcb` | `PCB_DATASET/` | 693 | 6 PCB defects |
+| `pv` | `PV-Multi-Defect-main/` | 1,106 | 5 solar panel defects |
+
+The PCB `rotation/` folder is not used because it has no annotations. Two PV images without annotation files are skipped.
+
 ## Models
 
-Pretrained weights are stored in `models/`, from Ultralytics' official release:
-
-- [YOLO26n (nano)](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt)
-- [YOLO26s (small)](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt)
-- [YOLO26m (medium)](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26m.pt)
-- [YOLO26l (large)](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26l.pt)
-
-Notebook 01 downloads any of these that are missing.
-
-Notebook 02 downloads the nano weights of YOLOv8, YOLOv10, YOLO11 and YOLO12 into `models/` when they are missing.
+Notebook 02 downloads the COCO-pretrained nano weights of YOLOv8, YOLOv10, YOLO11, YOLO12 and YOLO26 from Ultralytics' official release into `models/` when they are missing.
 
 ## Notebooks
 
 Open the notebooks with the `.venv` kernel and run them in order.
 
-Code used by both notebooks lives in the `neu_det/` package. Code used by only one notebook stays in that notebook.
+Code used by both notebooks lives in the `defect_detection/` package. Code used by only one notebook stays in that notebook.
 
-- `config.py`: project paths, defect classes, seed, and the CUDA device.
-- `training.py`: `train_model()` and `evaluate()`.
+- `config.py`: project paths, seed, and the CUDA device.
+- `datasets.py`: the source datasets (folders and class names) and `latest_data_yaml()` for finding a prepared split.
+- `training.py`: `train_model()`, `evaluate()` (overall and per-class precision, recall, F1 and mAP) and `time_inference()`.
 - `plots.py`: `draw_labels()` for showing ground-truth boxes.
 
-### 01 Data preparation and YOLO26 scales
+### 01 Data preparation
 
-`01_data_preparation_and_yolo26_scales.ipynb` prepares one 70/15/15 split, trains the YOLO26 nano, small, medium and large models, and compares their test metrics.
+`01_data_preparation.ipynb` prepares a split of every dataset in `dataset/<key>_seed42_<random>/`, each with its own `data.yaml`. Running it again creates new folders; notebook 02 uses the newest one.
 
-Each model has a separate folder under `runs/`, containing its best checkpoint and test results. Overall and per-class comparison CSVs are saved in the prepared dataset folder. Repeated training creates numbered run folders.
+- NEU-DET and PV get a seeded, stratified 70/15/15 split: NEU-DET by the class in the file name, PV by the rarest class in each image.
+- PCB is split by physical board, because its 693 images show only ten boards. Train gets boards 01, 04, 06, 08, 09 and 11 (481 images), validation 07 and 12 (120), and test 05 and 10 (92). Every board contains all six classes.
 
-Training defaults to 50 epochs, image size 640, and batch size 32. If the large model runs out of GPU memory, lower the batch size for all four models. Use validation results for tuning and test results for final comparison.
+### 02 YOLO versions
 
-### 02 YOLO versions and training settings
+`02_yolo_versions.ipynb` trains five YOLO generations at nano scale (YOLOv8n, YOLOv10n, YOLO11n, YOLO12n, YOLO26n) on all three datasets with the same settings: 50 epochs, image size 640, batch size 32. It reports, for every model and dataset:
 
-`02_yolo_versions_and_training_settings.ipynb` reuses the split from notebook 01 and runs three experiments:
+- validation and test mAP50 and mAP50-95, precision, recall and F1, overall and per class;
+- each model's rank on each dataset, to show whether the ranking changes between domains;
+- single-image inference time on the test images.
 
-1. Five YOLO generations at nano scale (YOLOv8n, YOLOv10n, YOLO11n, YOLO12n, YOLO26n).
-2. YOLO26n retrained with extra seeds, to measure run-to-run noise.
-3. YOLO26n with one training setting changed at a time: image size, optimizer, augmentation, transfer learning and training length.
-
-It then selects a final model on validation mAP50-95 and reports its test results. Runs are saved under `runs/experiments/`, and tables (CSV) and figures (PNG and PDF) under `results/`. Finished runs are loaded from their `experiment.json` instead of being retrained, so the notebook can be restarted. All 17 training runs take several hours on one GPU.
+The best model per dataset is picked on validation mAP50-95, and its test precision, recall and latency are saved to `results/versions/cost_model_inputs.csv` for the cost model. Runs are saved under `runs/<dataset>/versions/`, and tables (CSV) and figures (PNG and PDF) under `results/versions/`. Finished runs are loaded from their `experiment.json` instead of being retrained, so the notebook can be restarted. The 15 runs take several hours on one GPU.
