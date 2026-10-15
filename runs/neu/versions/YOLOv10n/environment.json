@@ -1,0 +1,5 @@
+{
+  "ultralytics": "8.4.155",
+  "torch": "2.11.0+cu128",
+  "dataset": "C:\\Users\\moham\\Desktop\\Coding\\dataset\\neu_seed42_qlc2dvgh\\data.yaml"
+}
