@@ -1,5 +1,0 @@
-{
-  "ultralytics": "8.4.155",
-  "torch": "2.11.0+cu128",
-  "dataset": "C:\\Users\\moham\\Desktop\\Coding\\dataset\\pcb_seed42_lph8y1ng\\data.yaml"
-}

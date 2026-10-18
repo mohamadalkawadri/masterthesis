@@ -13,7 +13,7 @@ class SourceDataset:
     class_names: tuple
     folders: tuple
     category: Optional[Callable[[Path], str]] = None
-    # Whole groups (e.g. physical boards) go to one split each, so near-duplicates never cross splits
+    # Each group (e.g. a physical board) goes to one split, so near-duplicates never cross splits
     group: Optional[Callable[[Path], str]] = None
     split_groups: Optional[dict] = None
 
@@ -32,7 +32,7 @@ DATASETS = {
         root=PROJECT_ROOT / "PCB_DATASET",
         class_names=("missing_hole", "mouse_bite", "open_circuit", "short", "spur", "spurious_copper"),
         folders=(("images/*/*.jpg", "Annotations/{folder}/{stem}.xml"),),
-        # All 693 images show only ten physical boards, numbered at the start of the file name
+        # 693 images of ten boards; the board number starts the file name
         group=lambda image_path: image_path.name.split("_")[0],
         split_groups={"train": ("01", "04", "06", "08", "09", "11"), "val": ("07", "12"), "test": ("05", "10")},
     ),

@@ -1,7 +1,7 @@
 task: detect
 mode: train
-model: C:\Users\moham\Desktop\Coding\models\yolov8n.pt
-data: C:\Users\moham\Desktop\Coding\dataset\pv_seed42_1k32qq1w\data.yaml
+model: /home/ramikw/projects/masterthesis/models/yolov8n.pt
+data: /home/ramikw/projects/masterthesis/dataset/pv_seed42_gau9cyzz/data.yaml
 epochs: 50
 time: null
 patience: 15
@@ -12,7 +12,7 @@ save_period: -1
 cache: ram
 device: '0'
 workers: 0
-project: C:\Users\moham\Desktop\Coding\runs\pv\versions
+project: /home/ramikw/projects/masterthesis/runs/pv/versions
 name: YOLOv8n
 exist_ok: true
 pretrained: true
@@ -65,7 +65,6 @@ show_conf: true
 show_boxes: true
 line_width: null
 format: torchscript
-keras: false
 optimize: false
 dynamic: false
 simplify: true
@@ -112,4 +111,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: C:\Users\moham\Desktop\Coding\runs\pv\versions\YOLOv8n
+save_dir: /home/ramikw/projects/masterthesis/runs/pv/versions/YOLOv8n

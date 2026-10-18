@@ -25,6 +25,8 @@ htmlcov/
 
 # Generated datasets, training output, and model weights
 *.pt
+# Keep the best checkpoint of every run, so reported results can be re-evaluated
+!runs/**/weights/best.pt
 *.pth
 *.onnx
 

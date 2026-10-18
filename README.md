@@ -32,7 +32,7 @@ Code used by both notebooks lives in the `defect_detection/` package. Code used 
 
 - `config.py`: project paths, seed, and the CUDA device.
 - `datasets.py`: the source datasets (folders and class names) and `latest_data_yaml()` for finding a prepared split.
-- `training.py`: `train_model()`, `evaluate()` (overall and per-class precision, recall, F1 and mAP) and `time_inference()`.
+- `training.py`: `train_model()`, `evaluate()` (overall and per-class precision, recall, F1 and mAP, and inference time per image).
 - `plots.py`: `draw_labels()` for showing ground-truth boxes.
 
 ### 01 Data preparation
@@ -48,6 +48,6 @@ Code used by both notebooks lives in the `defect_detection/` package. Code used 
 
 - validation and test mAP50 and mAP50-95, precision, recall and F1, overall and per class;
 - each model's rank on each dataset, to show whether the ranking changes between domains;
-- single-image inference time on the test images.
+- inference time per image on the test images.
 
-The best model per dataset is picked on validation mAP50-95, and its test precision, recall and latency are saved to `results/versions/cost_model_inputs.csv` for the cost model. Runs are saved under `runs/<dataset>/versions/`, and tables (CSV) and figures (PNG and PDF) under `results/versions/`. Finished runs are loaded from their `experiment.json` instead of being retrained, so the notebook can be restarted. The 15 runs take several hours on one GPU.
+The best model per dataset is picked on validation mAP50-95, and its test precision, recall and inference time are saved to `results/versions/cost_model_inputs.csv` for the cost model. Runs are saved under `runs/<dataset>/versions/`, and tables (CSV) and figures (PNG and PDF) under `results/versions/`. Finished runs are loaded from their `experiment.json` instead of being retrained, so the notebook can be restarted. The 15 runs take several hours on one GPU.

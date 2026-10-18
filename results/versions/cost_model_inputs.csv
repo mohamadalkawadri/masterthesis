@@ -1,4 +1,4 @@
-dataset,model,precision,recall,F1,mAP50,latency_ms,checkpoint
-neu,YOLO26n,0.7765571936778133,0.7139962528162139,0.7439638312703136,0.7916750000016433,10.092600000461971,C:\Users\moham\Desktop\Coding\runs\neu\versions\YOLO26n\weights\best.pt
-pcb,YOLO12n,0.8337565319981249,0.7341458042033028,0.7807869732198475,0.7595355444164169,16.741849999561964,C:\Users\moham\Desktop\Coding\runs\pcb\versions\YOLO12n\weights\best.pt
-pv,YOLO26n,0.8812818933304948,0.8059752274253633,0.8419479943693511,0.8884987121831583,11.56894999985525,C:\Users\moham\Desktop\Coding\runs\pv\versions\YOLO26n\weights\best.pt
+dataset,model,precision,recall,F1,mAP50,ms_per_image,checkpoint
+neu,YOLO11n,0.7276681111572537,0.695092809739342,0.7110075410607597,0.7611743350603465,1.6608823852072452,/home/ramikw/projects/masterthesis/runs/neu/versions/YOLO11n/weights/best.pt
+pcb,YOLO11n,0.751886559569365,0.6822899547181839,0.7153995921298945,0.7748270833387029,2.459155097767507,/home/ramikw/projects/masterthesis/runs/pcb/versions/YOLO11n/weights/best.pt
+pv,YOLO11n,0.8814728405347598,0.7560520712464666,0.8139593627420159,0.8640497364132834,1.3704462168449485,/home/ramikw/projects/masterthesis/runs/pv/versions/YOLO11n/weights/best.pt
