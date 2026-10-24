@@ -44,10 +44,12 @@ Code used by both notebooks lives in the `defect_detection/` package. Code used 
 
 ### 02 YOLO versions
 
-`02_yolo_versions.ipynb` trains five YOLO generations at nano scale (YOLOv8n, YOLOv10n, YOLO11n, YOLO12n, YOLO26n) on all three datasets with the same settings: 50 epochs, image size 640, batch size 32. It reports, for every model and dataset:
+`02_yolo_versions.ipynb` trains five YOLO generations at nano scale (YOLOv8n, YOLOv10n, YOLO11n, YOLO12n, YOLO26n) on all three datasets with the same settings: 50 epochs, image size 640, batch size 32. Each model is trained with three seeds (42, 0 and 1). It reports, for every model and dataset, the mean over the seeds of:
 
 - validation and test mAP50 and mAP50-95, precision, recall and F1, overall and per class;
-- each model's rank on each dataset, to show whether the ranking changes between domains;
+- each model's rank on each dataset with its standard deviation over the seeds, to show whether the ranking changes between domains and which differences are noise;
 - inference time per image on the test images.
 
-The best model per dataset is picked on validation mAP50-95, and its test precision, recall and inference time are saved to `results/versions/cost_model_inputs.csv` for the cost model. Runs are saved under `runs/<dataset>/versions/`, and tables (CSV) and figures (PNG and PDF) under `results/versions/`. Finished runs are loaded from their `experiment.json` instead of being retrained, so the notebook can be restarted. The 15 runs take several hours on one GPU.
+YOLOv10n and YOLO26n are scored with their NMS-free head, and also through their NMS head to show what the NMS-free head costs (`nms_heads.csv`).
+
+The best model per dataset is picked on mean validation mAP50-95, and its mean test precision, recall and inference time are saved to `results/versions/cost_model_inputs.csv` for the cost model. Runs are saved under `runs/<dataset>/versions/<model>/seed<seed>/`, and tables (CSV) and figures (PNG and PDF) under `results/versions/`. Finished runs are loaded from their `experiment.json` instead of being retrained, so the notebook can be restarted. The 45 runs (30 of them for the extra seeds) take several hours on one GPU.

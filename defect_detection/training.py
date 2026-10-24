@@ -16,11 +16,13 @@ def train_model(weights, data_yaml, project, name, seed, device=DEVICE, exist_ok
     return Path(model.trainer.save_dir)
 
 
-def evaluate(weights, data_yaml, split, imgsz, project, device=DEVICE, batch=32, plots=True, verbose=True):
-    """Evaluate a checkpoint on one split and return overall and per-class metrics."""
+def evaluate(weights, data_yaml, split, imgsz, project, device=DEVICE, batch=32, plots=True, verbose=True,
+             nms_free_head=True):
+    """Evaluate a checkpoint on one split and return overall and per-class metrics.
+    `nms_free_head=False` scores NMS-free models through their NMS head instead."""
     model = YOLO(str(weights))
     # Ultralytics uses the NMS head by default; nms=False selects the NMS-free head (YOLOv10, YOLO26)
-    nms_free = getattr(model.model.model[-1], "one2one_cv2", None) is not None
+    nms_free = nms_free_head and getattr(model.model.model[-1], "one2one_cv2", None) is not None
     metrics = model.val(
         data=str(data_yaml), split=split, imgsz=imgsz, batch=batch, device=device, workers=0, plots=plots,
         project=str(project), name=split, exist_ok=True, verbose=verbose, nms=False if nms_free else None,
