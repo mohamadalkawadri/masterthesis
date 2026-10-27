@@ -1,0 +1,3 @@
+imgsz,val_mAP50-95,val_mAP50,test_mAP50-95,test_mAP50,test_precision,test_recall,test_F1,test_ms_per_image,params_M,GFLOPs,epochs_run
+640,0.45,0.879,0.358,0.733,0.783,0.723,0.75,2.784,2.569,7.466,49.0
+1280,0.524,0.97,0.451,0.881,0.848,0.811,0.828,6.997,2.569,41.66,34.667
