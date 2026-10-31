@@ -1,0 +1,4 @@
+dataset,volume,defect_rate,manual_recall,cost_escape,cost_false_alarm,inspectors,share_displaced,cost_inspector,capex,opex
+neu,500000,0.04,0.7,350,25,2.0,0.6,62000,185000,38000
+pcb,1200000,0.02,0.75,95,8,3.0,0.5,58000,210000,42000
+pv,300000,0.06,0.65,180,15,1.5,0.6,60000,160000,34000

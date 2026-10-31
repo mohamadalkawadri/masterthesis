@@ -1,4 +1,3 @@
-"""Train and evaluate Ultralytics YOLO models."""
 from pathlib import Path
 
 from ultralytics import YOLO
@@ -7,7 +6,6 @@ from .config import DEVICE
 
 
 def train_model(weights, data_yaml, project, name, seed, device=DEVICE, exist_ok=False, **settings):
-    """Train one model and return its run folder. `settings` go to Ultralytics' train()."""
     model = YOLO(str(weights))
     model.train(
         data=str(data_yaml), seed=seed, device=device, workers=0, deterministic=True,
@@ -18,8 +16,6 @@ def train_model(weights, data_yaml, project, name, seed, device=DEVICE, exist_ok
 
 def evaluate(weights, data_yaml, split, imgsz, project, device=DEVICE, batch=32, plots=True, verbose=True,
              nms_free_head=True):
-    """Evaluate a checkpoint on one split and return overall and per-class metrics.
-    `nms_free_head=False` scores NMS-free models through their NMS head instead."""
     model = YOLO(str(weights))
     # Ultralytics uses the NMS head by default; nms=False selects the NMS-free head (YOLOv10, YOLO26)
     nms_free = nms_free_head and getattr(model.model.model[-1], "one2one_cv2", None) is not None

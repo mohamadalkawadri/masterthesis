@@ -33,6 +33,8 @@ The PCB `rotation/` folder has no annotations, so it isn't used. Two PV images h
 
 **03_resolution** retrains the chosen PCB model at 1280 px with the same seeds, because PCB defects are only about 12 px wide at 640. It reuses the 640 runs from notebook 02, so run that first. Batch 32 at 1280 needs a 24 GB GPU; if you lower it, mention it, since image size is then not the only change. PCB in `results/resolution/cost_model_inputs.csv` uses the better size.
 
+**04_cost_model** turns the measured precision and recall into the NPV, ROI, payback and IRR of one inspection station per dataset (5 years, 8%), with break-even values, a ±30% sensitivity analysis, and the value of 1280 px on PCB. The operating assumptions are illustrative and set in one cell. It also picks the confidence threshold on validation by highest NPV instead of highest F1; for that it scores each seed's checkpoint once more and caches the curves as `curves_<split>.npz` in the run folders. Results go to `results/economics/`.
+
 Runs go to `runs/<dataset>/<experiment>/`, tables and figures to `results/<experiment>/`. Finished runs are loaded from `experiment.json` instead of retrained, so a notebook can be restarted.
 
 Shared code is in `defect_detection/`: paths and seed (`config.py`), dataset definitions (`datasets.py`), training and evaluation (`training.py`) and plotting (`plots.py`). Model weights are downloaded to `models/` when missing.
