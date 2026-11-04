@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
-from .config import DATASET_PARENT, PROJECT_ROOT
+from .config import DATASET_PARENT, PROJECT_ROOT, SEED
 
 
 @dataclass(frozen=True)
@@ -13,7 +13,7 @@ class SourceDataset:
     class_names: tuple
     folders: tuple
     category: Optional[Callable[[Path], str]] = None
-    # Each group (e.g. a physical board) goes to one split, so near-duplicates never cross splits
+    # Images of one group (a PCB board) stay in one split
     group: Optional[Callable[[Path], str]] = None
     split_groups: Optional[dict] = None
 
@@ -32,7 +32,7 @@ DATASETS = {
         root=PROJECT_ROOT / "PCB_DATASET",
         class_names=("missing_hole", "mouse_bite", "open_circuit", "short", "spur", "spurious_copper"),
         folders=(("images/*/*.jpg", "Annotations/{folder}/{stem}.xml"),),
-        # 693 images of ten boards; the board number starts the file name
+        # File names start with the board number
         group=lambda image_path: image_path.name.split("_")[0],
         split_groups={"train": ("01", "04", "06", "08", "09", "11"), "val": ("07", "12"), "test": ("05", "10")},
     ),
@@ -45,8 +45,10 @@ DATASETS = {
 }
 
 
-def latest_data_yaml(key):
-    """Return the data.yaml of the newest split prepared for one dataset."""
-    data_yamls = sorted(DATASET_PARENT.glob(f"{key}_seed*/data.yaml"), key=lambda path: path.stat().st_mtime)
-    assert data_yamls, f"No prepared {key} dataset found. Run notebook 01 first."
-    return data_yamls[-1]
+def dataset_root(key, seed=SEED):
+    return DATASET_PARENT / f"{key}_seed{seed}"
+
+
+def data_yaml(key, seed=SEED):
+    path = dataset_root(key, seed) / "data.yaml"
+    return path

@@ -8,4 +8,8 @@ RUNS_ROOT = PROJECT_ROOT / "runs"
 RESULTS_ROOT = PROJECT_ROOT / "results"
 
 SEED = 42
+SEEDS = (SEED, 0, 1)
 DEVICE = 0  # first CUDA GPU
+
+# Training settings of every run
+BASELINE = dict(epochs=50, imgsz=640, batch=32, optimizer="auto", patience=15)
