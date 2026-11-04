@@ -1,4 +1,0 @@
-dataset,model,precision,recall,F1,mAP50,ms_per_image,imgsz
-neu,YOLO12n,0.733,0.719,0.726,0.779,1.903,640
-pcb,YOLO12n,0.848,0.811,0.828,0.881,6.997,1280
-pv,YOLOv8n,0.842,0.79,0.815,0.868,2.171,640

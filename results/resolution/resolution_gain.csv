@@ -1,7 +1,0 @@
-,gain,largest std
-val_mAP50-95,0.074,0.013
-test_mAP50-95,0.093,0.021
-test_mAP50,0.148,0.026
-test_precision,0.065,0.065
-test_recall,0.088,0.043
-test_F1,0.078,0.036
