@@ -1,0 +1,16 @@
+{
+  "dataset": "neu",
+  "group": "versions",
+  "name": "YOLO11n/seed1",
+  "weights": "yolo11n.pt",
+  "epochs": 50,
+  "imgsz": 640,
+  "batch": 32,
+  "optimizer": "auto",
+  "patience": 15,
+  "seed": 1,
+  "epochs_run": 50,
+  "ultralytics": "8.4.155",
+  "torch": "2.11.0+cu128",
+  "data_yaml": "C:\\Users\\moham\\Desktop\\Coding\\dataset\\neu_seed42\\data.yaml"
+}

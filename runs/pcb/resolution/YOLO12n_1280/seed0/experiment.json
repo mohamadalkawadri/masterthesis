@@ -1,0 +1,16 @@
+{
+  "dataset": "pcb",
+  "group": "resolution",
+  "name": "YOLO12n_1280/seed0",
+  "weights": "yolo12n.pt",
+  "epochs": 50,
+  "imgsz": 1280,
+  "batch": 8,
+  "optimizer": "auto",
+  "patience": 15,
+  "seed": 0,
+  "epochs_run": 35,
+  "ultralytics": "8.4.155",
+  "torch": "2.11.0+cu128",
+  "data_yaml": "C:\\Users\\moham\\Desktop\\Coding\\dataset\\pcb_seed42\\data.yaml"
+}
