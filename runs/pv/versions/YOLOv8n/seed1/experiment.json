@@ -9,7 +9,7 @@
   "optimizer": "auto",
   "patience": 15,
   "seed": 1,
-  "epochs_run": 50,
+  "epochs_run": 36,
   "ultralytics": "8.4.155",
   "torch": "2.11.0+cu128",
   "data_yaml": "C:\\Users\\moham\\Desktop\\Coding\\dataset\\pv_seed42\\data.yaml"

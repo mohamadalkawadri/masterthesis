@@ -2,7 +2,7 @@
   "params_M": 2.569218,
   "GFLOPs": 7.4657792,
   "nms_free": false,
-  "ms_per_image": 13.216935869185482,
+  "ms_per_image": 19.03656087012243,
   "val_precision": 0.8296814798636395,
   "val_recall": 0.8342030413612265,
   "val_F1": 0.8319361170014686,
